@@ -107,10 +107,16 @@ export function Mountains({
         pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
         ctx.strokeStyle = `hsla(${tr.ridge}, 100%, ${62 + pl * 26}%, ${0.15 + fade * 0.75})`;
         ctx.lineWidth = 1 + fade * 0.8;
-        ctx.shadowColor = `hsl(${tr.ridge}, 100%, 62%)`;
-        ctx.shadowBlur = 6 + pl * 14;
         ctx.stroke();
-        ctx.shadowBlur = 0;
+        // The glow is two wide faint strokes under-lighting the line. It used to be
+        // shadowBlur, which re-blurs the full canvas per row: 34 rows held this page
+        // to about 23 fps.
+        ctx.strokeStyle = `hsla(${tr.ridge}, 100%, 62%, ${(0.05 + fade * 0.13) * (1 + pl)})`;
+        ctx.lineWidth = 5 + pl * 5;
+        ctx.stroke();
+        ctx.lineWidth = 10 + pl * 10;
+        ctx.strokeStyle = `hsla(${tr.ridge}, 100%, 62%, ${(0.02 + fade * 0.06) * (1 + pl)})`;
+        ctx.stroke();
         // cross-hatching: the columns, every other one, between this row and the next
         if (r < ROWS) {
           const zN = r + 1 - dz + 0.6;

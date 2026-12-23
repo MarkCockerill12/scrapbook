@@ -35,9 +35,10 @@
   position: absolute;
   inset: -20px;
   width: calc(100% + 40px);
+  max-width: none;
   height: calc(100% + 40px);
   object-fit: cover;
-  filter: blur(5px) brightness(0.6) saturate(1.2);
+  filter: blur(3px) brightness(0.72) saturate(1.2);
 }
 
 .grade {
@@ -108,19 +109,26 @@
   position: absolute;
   left: 34px;
   top: 206px;
-  width: 1080px;
+  width: 1166px;
+  min-height: 616px;
   display: grid;
-  grid-template-columns: repeat(6, 160px);
-  gap: 22px 18px;
+  grid-template-columns: repeat(6, 174px);
+  grid-auto-rows: 276px;
+  align-content: start;
+  gap: 22px 16px;
   padding: 18px;
-  background: linear-gradient(180deg, rgba(10, 30, 110, 0.85), rgba(6, 18, 70, 0.9));
+  /* two shelf boards, one under each row, so the tapes stand on something */
+  background:
+    linear-gradient(180deg, #f3e3b4, #b98f3c 30%, #6b4a15) 0 292px / 100% 14px no-repeat,
+    linear-gradient(180deg, #f3e3b4, #b98f3c 30%, #6b4a15) 0 590px / 100% 14px no-repeat,
+    linear-gradient(180deg, rgba(10, 30, 110, 0.85), rgba(6, 18, 70, 0.9));
   border: 3px solid var(--yellow);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
 }
 
 .tape {
   position: relative;
-  height: 240px;
+  height: 276px;
   padding: 6px;
   background: #0d0d0d;
   border-radius: 4px;
@@ -180,9 +188,9 @@
 
 .basket {
   position: absolute;
-  left: 1150px;
+  left: 1224px;
   top: 206px;
-  width: 400px;
+  width: 342px;
   padding: 14px;
   background: var(--blue);
   border: 3px solid var(--yellow);
@@ -203,8 +211,8 @@
 }
 
 .basket img {
-  width: 100px;
-  height: 150px;
+  width: 96px;
+  height: 146px;
   object-fit: cover;
   border: 3px solid #111;
 }
@@ -227,9 +235,9 @@
 
 .fees {
   position: absolute;
-  left: 1150px;
+  left: 1224px;
   top: 520px;
-  width: 400px;
+  width: 342px;
   padding: 14px;
   display: flex;
   flex-direction: column;

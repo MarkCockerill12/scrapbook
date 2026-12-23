@@ -78,7 +78,8 @@ function load(slot: string, n: number): HTMLImageElement | null {
   return el;
 }
 
-export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) => void; onOver: (score: number) => void }) {
+/** `demo` is the attract mode behind the title card: same street, nobody at the keys, no sound. */
+export function Run({ live, demo = false, onHud, onOver }: { live: boolean; demo?: boolean; onHud: (h: Hud) => void; onOver: (score: number) => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const hudRef = useRef(onHud);
   hudRef.current = onHud;
@@ -86,7 +87,7 @@ export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) =>
   overRef.current = onOver;
 
   useEffect(() => {
-    if (!live) return;
+    if (!live && !demo) return;
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
@@ -222,12 +223,12 @@ export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) =>
       score += total;
       special = Math.min(1, special + total / 9000);
       banked = { text: `${total.toLocaleString()}`, k: ++bk };
-      landed(combo.length > 3);
+      if (!demo) landed(combo.length > 3);
       combo = [];
       hudDirty = true;
     };
     const slam = () => {
-      if (p.mode === "bail") return;
+      if (demo || p.mode === "bail") return;
       p.mode = "bail";
       p.bailT = 0;
       p.vy = -260;
@@ -250,7 +251,7 @@ export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) =>
       p.vy = -(540 + 300 * power) * (special >= 1 ? 1.12 : 1);
       p.air = 0;
       p.crouch = 0;
-      ollieSound();
+      if (!demo) ollieSound();
     };
 
     const down = (e: KeyboardEvent) => {
@@ -288,13 +289,28 @@ export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) =>
     const press = () => {
       if (p.mode === "ground" || p.mode === "grind") pop(0.6);
     };
-    window.addEventListener("keydown", down, true);
-    window.addEventListener("keyup", up, true);
-    canvas.addEventListener("pointerdown", press);
+    if (!demo) {
+      window.addEventListener("keydown", down, true);
+      window.addEventListener("keyup", up, true);
+      canvas.addEventListener("pointerdown", press);
+    }
+
+    // The demo skater: pop for whatever is coming, flip it when there is no rail to land on.
+    const autopilot = () => {
+      if (p.mode !== "ground") return;
+      const near = (x: number) => x - p.x > 55 && x - p.x < 105;
+      if (rails.some((r) => near(r.x1))) pop(0.5);
+      else if (cones.some((c) => near(c.x))) {
+        pop(0.5);
+        p.flip = Math.PI * 2;
+        p.flipDir = 1;
+      }
+    };
 
     let roll: (() => void) | null = null;
     let scrape: (() => void) | null = null;
     const sound = (mode: Mode) => {
+      if (demo) return;
       const wantRoll = mode === "ground";
       const wantScrape = mode === "grind";
       if (wantRoll && !roll) roll = noiseLoop({ gain: 0.05, lowpass: 900, highpass: 180, attack: 0.05 });
@@ -610,7 +626,8 @@ export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) =>
       const dt = Math.min(0.033, Math.max(0, (now - last) / 1000));
       last = now;
 
-      if (!over) {
+      if (demo) autopilot();
+      else if (!over) {
         time -= dt;
         if (time <= 0) {
           time = 0;
@@ -712,7 +729,7 @@ export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) =>
               p.shove = 0;
               const name = has("ArrowDown", "s") ? "Nosegrind" : has("ArrowLeft", "a") ? "Boardslide" : r.kind === "ledge" ? "5-0 grind" : "50-50";
               add(name, name === "50-50" ? 80 : 130);
-              ding();
+              if (!demo) ding();
               break;
             }
           }
@@ -736,7 +753,7 @@ export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) =>
                 p.manual = true;
                 add("Manual", 40);
               } else if (combo.length) bank();
-              else landed(false);
+              else if (!demo) landed(false);
             }
           }
         }
@@ -780,7 +797,7 @@ export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) =>
       draw();
 
       hudClock += dt;
-      if (hudDirty || hudClock > 0.2) {
+      if (!demo && (hudDirty || hudClock > 0.2)) {
         hudClock = 0;
         hudDirty = false;
         hudRef.current({ score, combo: combo.map((c) => c.name), pot: Math.round(pot()), mult: combo.length, time, banked, special });
@@ -797,7 +814,7 @@ export function Run({ live, onHud, onOver }: { live: boolean; onHud: (h: Hud) =>
       roll?.();
       scrape?.();
     };
-  }, [live]);
+  }, [live, demo]);
 
   return <canvas ref={ref} width={W} height={H} style={{ position: "absolute", inset: 0, width: W, height: H }} />;
 }

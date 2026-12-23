@@ -166,6 +166,8 @@ export default function Aztec() {
   };
 
   const layer = (f: number) => ({ transform: `translateX(${-camX * f}px)` });
+  // Resting at the bonfire warms the whole hall, so lighting it is worth doing.
+  const gloom = lit ? 0.72 : 1;
   const heat = useMemo(() => (pt.y > 700 ? (pt.y - 700) / 200 : 0), [pt.y]);
 
   return (
@@ -219,7 +221,7 @@ export default function Aztec() {
       <div className={s.lavaGlow} style={{ opacity: 0.55 + heat * 0.4 }} />
 
       {/* the torch — everything outside it falls to near-black */}
-      <div className={s.dark} style={{ background: `radial-gradient(circle at ${pt.x}px ${pt.y}px, transparent 0, rgba(8,3,0,.15) 150px, rgba(8,3,0,.72) 380px, rgba(4,1,0,.9) 620px)` }} />
+      <div className={s.dark} style={{ background: `radial-gradient(circle at ${pt.x}px ${pt.y}px, transparent 0, rgba(8,3,0,${0.06 * gloom}) 190px, rgba(8,3,0,${0.4 * gloom}) 480px, rgba(4,1,0,${0.62 * gloom}) 860px)` }} />
       <div className={s.torchGlow} style={{ left: pt.x, top: pt.y }} />
 
       {/* HUD */}

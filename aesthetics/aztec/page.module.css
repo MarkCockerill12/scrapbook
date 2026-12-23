@@ -46,7 +46,7 @@
   height: 640px;
   width: 1000px;
   object-fit: cover;
-  filter: brightness(0.55) saturate(1.3) sepia(0.4) blur(1.5px);
+  filter: brightness(0.85) saturate(1.3) sepia(0.4) blur(1.5px);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
 }
@@ -86,7 +86,7 @@
   width: 100%;
   display: block;
   /* relight: kill the daylight, pour lava light up from underneath */
-  filter: brightness(0.5) contrast(1.25) sepia(0.9) saturate(2.4) hue-rotate(-18deg);
+  filter: brightness(0.78) contrast(1.2) sepia(0.9) saturate(2.4) hue-rotate(-18deg);
   -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), #000 60%);
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), #000 60%);
 }
@@ -122,7 +122,7 @@
 .relic {
   position: absolute;
   transition: transform 300ms ease, filter 300ms ease;
-  filter: brightness(0.75) sepia(0.5) saturate(1.3) drop-shadow(0 20px 20px rgba(0, 0, 0, 0.8)) drop-shadow(0 -6px 14px rgba(255, 120, 30, 0.35));
+  filter: brightness(1) sepia(0.45) saturate(1.3) drop-shadow(0 20px 20px rgba(0, 0, 0, 0.8)) drop-shadow(0 -6px 14px rgba(255, 120, 30, 0.35));
 }
 
 .relic img {

@@ -62,6 +62,7 @@ export default function CityEscape() {
         <Run
           key={run}
           live={phase === "run"}
+          demo={phase === "title"}
           onHud={setHud}
           onOver={(score) => {
             setFinal(score);
@@ -112,8 +113,8 @@ export default function CityEscape() {
           )}
 
           <p className={v.keys}>
-            <b>→</b> push <b>←</b> brake <b>SPACE</b> hold &amp; release to ollie · in the air: <b>←</b> kickflip <b>→</b> heelflip <b>↓</b> shove-it <b>↑</b> grab · land on a rail to
-            grind · hold <b>↓</b> landing to manual
+            <b>→</b> push <b>←</b> brake <b>SPACE</b> hold, release to ollie · in the air: <b>←</b> kickflip <b>→</b> heelflip <b>↓</b> shove-it <b>↑</b> grab · land on a rail to
+            grind · <b>↓</b> landing to manual
           </p>
         </>
       )}

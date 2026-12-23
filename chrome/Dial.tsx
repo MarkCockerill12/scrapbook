@@ -93,10 +93,10 @@ export function Dial({ current }: { current: Aesthetic }) {
             </span>
           </div>
           <div className="mt-1 flex items-center gap-1.5">
-            <span className="text-[9px] uppercase tracking-[0.2em] text-white/35">
+            <span className="text-[11px] uppercase tracking-[0.12em] text-white/70">
               {current.channel} / {AESTHETICS.length}
             </span>
-            <span className="text-[9px] uppercase tracking-[0.2em] text-white/25 group-hover:text-white/50">
+            <span className="text-[11px] uppercase tracking-[0.12em] text-white/55 group-hover:text-white/85">
               · zoom out
             </span>
           </div>

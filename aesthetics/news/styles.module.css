@@ -122,8 +122,9 @@
 .deskLogo {
   position: absolute;
   left: 60px;
-  top: 40px;
-  font-size: 62px;
+  top: 54px;
+  font-size: 46px;
+  line-height: 1;
   font-weight: 700;
   font-style: italic;
   color: var(--gold);
@@ -438,7 +439,7 @@
 }
 
 .galleryTitle {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: #7c8492;
@@ -496,7 +497,7 @@
 }
 
 .small {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
   color: #6f7684;
   margin-top: 10px;
@@ -518,7 +519,7 @@
 }
 
 .clockLabel {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.24em;
   color: #6f7684;
   margin-top: 3px;
@@ -661,9 +662,11 @@
 
 .day {
   flex: 1;
+  min-height: 430px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
   padding: 18px 8px;
   background: linear-gradient(180deg, #3a6ac8, #1a3a8a 50%, #12306e 51%, #2a5ab0);
@@ -672,29 +675,30 @@
 }
 
 .day b {
-  font: 900 italic 30px "Arial Black", Arial, sans-serif;
+  font: 900 italic 38px "Arial Black", Arial, sans-serif;
   color: #fff;
   text-shadow: 2px 2px 0 #000;
 }
 
 .day i {
   font-style: normal;
-  font-size: 64px;
+  font-size: 116px;
+  line-height: 1.1;
 }
 
 .day em {
-  font: 700 italic 18px "Arial Narrow", Arial, sans-serif;
+  font: 700 italic 24px "Arial Narrow", Arial, sans-serif;
   color: #ffd84a;
   font-style: normal;
 }
 
 .day span {
-  font: 700 22px Arial, sans-serif;
+  font: 700 28px Arial, sans-serif;
   color: #9fb8ff;
 }
 
 .day strong {
-  font-size: 34px;
+  font-size: 52px;
   color: #fff;
 }
 
@@ -703,11 +707,11 @@
   grid-template-columns: 1fr 70px 1fr 70px 140px;
   align-items: center;
   gap: 10px;
-  padding: 12px 18px;
-  margin-bottom: 10px;
+  padding: 24px 18px;
+  margin-bottom: 14px;
   background: linear-gradient(180deg, #2a2a2a, #111 50%, #000 51%, #1a1a1a);
   border: 2px solid #777;
-  font: 900 italic 26px "Arial Black", Arial, sans-serif;
+  font: 900 italic 32px "Arial Black", Arial, sans-serif;
   color: #ccc;
 }
 

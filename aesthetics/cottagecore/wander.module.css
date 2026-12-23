@@ -79,6 +79,7 @@
   position: absolute;
   inset: -22px;
   width: calc(100% + 44px);
+  max-width: none; /* the global img clamp left a bare strip down the right edge */
   height: calc(100% + 44px);
   object-fit: cover;
   /* a soft, warm print: lifted shadows, gentle contrast */

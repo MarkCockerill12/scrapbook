@@ -5,6 +5,7 @@ import { CanvasStage } from "@/components/CanvasStage";
 import { ChannelOffline } from "@/components/ChannelOffline";
 import { SceneAudio } from "@/components/SceneAudio";
 import { ALL_SLUGS, getAesthetic } from "@/lib/registry";
+import { thumbFor } from "@/lib/thumbs";
 
 export function generateStaticParams() {
   return ALL_SLUGS.map((aesthetic) => ({ aesthetic }));
@@ -16,9 +17,18 @@ export async function generateMetadata({
   const { aesthetic: slug } = await params;
   const a = getAesthetic(slug);
   if (!a) return { title: "ScrapBook" };
+  // A shared link shows the channel itself, using the same capture as the map.
+  const thumb = thumbFor(a.slug);
   return {
     title: `${a.name} · ScrapBook`,
     description: a.tagline,
+    openGraph: {
+      title: a.name,
+      description: a.tagline,
+      siteName: "ScrapBook",
+      type: "website",
+      images: thumb ? [{ url: thumb, width: 640, height: 360 }] : "/og.jpg",
+    },
   };
 }
 

@@ -143,7 +143,7 @@
 }
 
 .names text {
-  font: 9px "Righteous", sans-serif;
+  font: 11px "Righteous", sans-serif;
   letter-spacing: 2px;
   text-anchor: middle;
   fill: rgba(239, 231, 210, 0.5);
@@ -230,7 +230,7 @@
 }
 
 .tenants i {
-  font: 10px "Righteous", sans-serif;
+  font: 11px "Righteous", sans-serif;
   color: rgba(95, 183, 171, 0.6);
 }
 
@@ -245,7 +245,7 @@
 
 .tenants em {
   font-style: normal;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
