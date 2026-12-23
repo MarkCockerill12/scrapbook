@@ -38,6 +38,8 @@ const ZOOMED = new Map([
   ["island-resort/is_view", 2400],
   ["glow-stars/gs_room", 2400],
   ["last-day/ld_room", 2400],
+  ["dreamcore/dm_stop_night", 1920],
+  ["dreamcore/dm_home_night", 1920],
   ["dreamcore/dm_stop_sky", 1920],
   ["dreamcore/dm_stop_back", 1920],
   ["dreamcore/dm_stop_front", 1920],

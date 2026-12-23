@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T23:20:58.623Z",
+  "generatedAt": "2026-12-23T23:43:36.657Z",
   "aesthetics": {
     "arcade": {
       "arcade_button": [
@@ -32536,6 +32536,23 @@
           "alphaBox": null
         }
       ],
+      "dm_home_night": [
+        {
+          "slot": "dm_home_night",
+          "index": 1,
+          "hash": "e7f71293ea",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_home_night_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_home_night_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 153458,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
       "dm_home_sky": [
         {
           "slot": "dm_home_sky",
@@ -32550,6 +32567,53 @@
           "height": 1080,
           "bytes": 20912,
           "dominant": "#c888c8",
+          "alphaBox": null
+        }
+      ],
+      "dm_shape": [
+        {
+          "slot": "dm_shape",
+          "index": 1,
+          "hash": "8754fbcbb0",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_shape_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_shape_01.thumb.webp",
+          "width": 520,
+          "height": 430,
+          "bytes": 20442,
+          "dominant": "#8878d8",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_shape",
+          "index": 2,
+          "hash": "f13339c1d8",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_shape_02.webp",
+          "thumb": "/dev-assets/dreamcore/dm_shape_02.thumb.webp",
+          "width": 520,
+          "height": 430,
+          "bytes": 16702,
+          "dominant": "#8878d8",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_shape",
+          "index": 3,
+          "hash": "79795a7a90",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_shape_03.webp",
+          "thumb": "/dev-assets/dreamcore/dm_shape_03.thumb.webp",
+          "width": 520,
+          "height": 430,
+          "bytes": 19826,
+          "dominant": "#8878d8",
           "alphaBox": null
         }
       ],
@@ -32621,6 +32685,23 @@
           "alphaBox": null
         }
       ],
+      "dm_stop_night": [
+        {
+          "slot": "dm_stop_night",
+          "index": 1,
+          "hash": "b32ccdefaf",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_stop_night_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_stop_night_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 265354,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
       "dm_stop_sky": [
         {
           "slot": "dm_stop_sky",
@@ -32635,6 +32716,222 @@
           "height": 1080,
           "bytes": 21558,
           "dominant": "#f8b8a8",
+          "alphaBox": null
+        }
+      ],
+      "dm_t": [
+        {
+          "slot": "dm_t",
+          "index": 1,
+          "hash": "1bd13cf73a",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_01.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 9800,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 2,
+          "hash": "2248181201",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_02.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_02.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 9916,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 3,
+          "hash": "523535966f",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_03.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_03.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 11908,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 4,
+          "hash": "8b8e98d67a",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_04.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_04.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 9666,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 5,
+          "hash": "e14b61d4ff",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_05.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_05.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 10882,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 6,
+          "hash": "973fffab27",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_06.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_06.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 9394,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 7,
+          "hash": "6b4eddd2be",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_07.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_07.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 17984,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 8,
+          "hash": "9c83aad7bf",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_08.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_08.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 10846,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 9,
+          "hash": "aa4f62aaed",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_09.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_09.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 9940,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 10,
+          "hash": "a49157fcb1",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_10.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_10.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 10706,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 11,
+          "hash": "69415a636e",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_11.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_11.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 8924,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "dm_t",
+          "index": 12,
+          "hash": "97be7f7fa8",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_t_12.webp",
+          "thumb": "/dev-assets/dreamcore/dm_t_12.thumb.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 6712,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
+      "dm_train": [
+        {
+          "slot": "dm_train",
+          "index": 1,
+          "hash": "45f2efbe1d",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_train_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_train_01.thumb.webp",
+          "width": 1600,
+          "height": 150,
+          "bytes": 13290,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
+      "dm_whale": [
+        {
+          "slot": "dm_whale",
+          "index": 1,
+          "hash": "93de4a25e0",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_whale_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_whale_01.thumb.webp",
+          "width": 900,
+          "height": 430,
+          "bytes": 30072,
+          "dominant": "#8878d8",
           "alphaBox": null
         }
       ]
