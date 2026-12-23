@@ -1,12 +1,10 @@
 # Last Day of School
 
-**Fiction:** Room 12, the last few minutes before the last bell, then the walk home.
+**Fiction:** nearly half past three, and then home.
 
-`Classroom.ts` is a three.js room with low sun through the windows. `Walk.tsx` is five
-photographs: hall, field, hill, roofs, home.
+Two pictures. A classroom with a chalkboard you can write on (three chalks and a duster, saved)
+and a clock. Press the clock: the bell goes, and it's the house at dusk with its windows coming
+on. Press the evening to go back.
 
-- Lean over the desk and draw on it with the pencils, pen and rubber (saved). `paper.ts`.
-- Throw paper darts. Press the clock to hurry it along. The bell opens the door.
-- Lamps and windows in the photographs are placed by coordinate on the real ones: swap a
-  photograph and its `lamps` / `panes` in `PLACES` need measuring again.
-- "Up to bed" changes channel to the Glow-Star Bedroom, whose window is the violet one.
+- `BOARD` and `PANES` are measured off the pictures; measure again if a picture changes.
+- First built as a 3D room with a five-stage walk home; Mark found it too much (2026-12-23).

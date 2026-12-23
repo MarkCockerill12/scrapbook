@@ -1,0 +1,118 @@
+/* Dreamcore — the pink hour, soft at the edges, and somewhere you nearly remember. */
+
+@font-face { font-family: "Averia Serif Libre"; src: url("/fonts/dreamcore/averia-serif-libre-400.woff2") format("woff2"); font-display: block; }
+
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#7f8fd6, #d9a0cf 45%, #f3b7a6 60%, #7a5a8c);
+  color: #fff4f8;
+  font-family: "Averia Serif Libre", Georgia, serif;
+  user-select: none;
+}
+
+:where(.root) *,
+:where(.root) *::before,
+:where(.root) *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:where(.root) img {
+  max-width: none;
+}
+
+.place {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+}
+
+canvas.place {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+canvas.place[data-ready] {
+  opacity: 1;
+}
+
+/* petals off the lupins, going the way the clouds go */
+.petal {
+  position: absolute;
+  left: -30px;
+  width: calc(13px * var(--s) + 3px);
+  height: calc(9px * var(--s) + 2px);
+  border-radius: 80% 10% 80% 20%;
+  background: linear-gradient(120deg, #ffe3f0, #d9a2ea);
+  opacity: 0.8;
+  animation: blow linear infinite;
+  pointer-events: none;
+}
+
+@keyframes blow {
+  0% { transform: translate(0, 0) rotate(0) rotateX(0); }
+  30% { transform: translate(520px, calc(var(--fall) * 0.1)) rotate(260deg) rotateX(180deg); }
+  60% { transform: translate(1050px, calc(var(--fall) * 0.75)) rotate(420deg) rotateX(400deg); }
+  100% { transform: translate(1700px, var(--fall)) rotate(800deg) rotateX(720deg); }
+}
+
+.path,
+.road {
+  position: absolute;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* up the path and in through the shop */
+.path {
+  left: 350px;
+  top: 385px;
+  width: 840px;
+  height: 460px;
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 66% 60%, 74% 100%, 44% 100%, 48% 60%, 0 58%);
+}
+
+.road {
+  left: 660px;
+  top: 420px;
+  width: 600px;
+  height: 480px;
+  clip-path: polygon(0 0, 48% 0, 48% 42%, 70% 60%, 100% 100%, 16% 100%, 30% 60%, 0 42%);
+}
+
+.path:focus-visible,
+.road:focus-visible {
+  background: rgba(255, 240, 250, 0.22);
+  outline: none;
+}
+
+.words {
+  position: absolute;
+  left: 48px;
+  top: 814px;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 4px rgba(50, 20, 70, 0.9), 0 0 22px rgba(60, 24, 84, 0.85);
+  animation: come 3s ease 0.8s both;
+  pointer-events: none;
+}
+
+@keyframes come {
+  from { opacity: 0; }
+}
+
+.name {
+  position: absolute;
+  left: 48px;
+  top: 36px;
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 0 5px rgba(60, 40, 110, 0.55), 0 0 26px rgba(80, 50, 130, 0.6);
+  pointer-events: none;
+}

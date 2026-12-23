@@ -1,13 +1,10 @@
 # Glow-Star Bedroom
 
-**Fiction:** a kid's room after lights-out, some time in the nineties.
+**Fiction:** a kid's room after lights-out, 1998. The view from bed.
 
-three.js room (`Room.ts`) built from scanned models and textures. `tv.ts` draws the five
-channels on the television, `paint.ts` the carpet, posters and stars.
+One picture with the light on and one with it off. Three things to do: the light (ceiling lamp
+or wall switch), the ceiling (stick a star, peel a star; saved), the television (`tv.ts`).
 
-- Stick stars on the ceiling and peel them off (saved). They charge under the ceiling light
-  and fade in the dark.
-- Ceiling light, blacklight tube, globe, tape deck, curtains, duck, television.
-- Leave the light on too long and somebody walks along the landing.
-
-Keep it distinct from Neon: no desk, no RGB. The violet comes from one blacklight tube.
+- `stars.ts` knows the lens the picture was taken with, so stars lie flat on the ceiling and a
+  click lands where it looks like it should. New picture: update `EYE`, `PITCH` and the lens.
+- First built as a live 3D room; Mark found it too much of a game (2026-12-23). Keep it a picture.

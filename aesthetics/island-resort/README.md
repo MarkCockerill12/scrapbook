@@ -1,20 +1,10 @@
 # Island Resort
 
-**Fiction:** the holiday island from the end of the 2000s that you could fly round for no reason.
+**Fiction:** the holiday island from the end of the 2000s, the picture you got while it loaded.
 
-- `terrain.ts`: the height function, the twelve named places, paths and river. Everything
-  that stands on the island asks `Ground.at()`.
-- `build.ts`: land and sea shaders, plants, town, hotel, bridge, lighthouse, ruins, mills, plane.
-- `Island.ts`: hours of the day, boats, airship, balloons, flight, camera.
+One view, at noon and in the evening (round button). `sea.ts` moves only the water, using a
+mask. The plane, blimp and boats go by on their own; balloons can be popped.
 
-Hold and point to fly, or WASD / arrows with Space or Shift for speed. Let go and it takes
-itself on a tour. Sixty balloons (saved); popping the last one sets off fireworks and they
-all come back. The round button switches midday and evening.
-
-- The sea fades to the sky photograph sampled just above the horizon, not to a fog colour,
-  so there is no seam. A new sky needs its `sun` position measured in the photograph.
-- One shadow map covers the island and is redrawn only when the hour changes. The plane's
-  own shadow is a soft disc.
-- `window.isle.put(x, y, z, yaw)` in development jumps to a view.
-
-An original island: no Nintendo names, layouts or models.
+- Clicks: a balloon, or the time of day. No score, no controls.
+- First built as an island you could fly round; Mark found it too much of a game (2026-12-23).
+- An original island: no Nintendo names, layouts or models.

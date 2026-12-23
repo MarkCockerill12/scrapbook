@@ -1,23 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useCanvas } from "@/components/CanvasStage";
-import { src } from "@/lib/assets";
-import { noiseLoop, tick, tone, unlock } from "@/lib/audio";
+import { cutouts, src } from "@/lib/assets";
+import { noiseLoop, tone, unlock } from "@/lib/audio";
 import { playNoise, playNote, useMusic, type Score } from "@/lib/music";
 import { sbGet, sbSet } from "@/lib/storage";
 import { useShell } from "@/lib/store";
-import { PROGRAMMES } from "./tv";
-import type { Act, Hit, Lights, Room, Stuck } from "./Room";
+import { drawStars, paintAt, starAt, type Stuck } from "./stars";
+import { PROGRAMMES, Tube } from "./tv";
 import s from "./styles.module.css";
 
 /**
  * Channel — Glow-Star Bedroom.
  *
- * Sitting up in bed in 1998, after lights-out. Plastic stars on the ceiling that drink
- * light and give it back slowly, a blacklight, the carpet from the bowling alley, and a
- * television that should be off. Drag to look about; press things to work them; press
- * bare paint to stick a star there, press a star to peel it off.
+ * One picture: the view from bed in 1998, after lights-out. Stick a star on the ceiling or
+ * peel one off, put the light on, change the channel. That's all there is to do in bed.
  */
 
 const A = "glow-stars";
@@ -50,15 +48,6 @@ function firstNight(): Stuck[] {
   return out;
 }
 
-const TIPS: Partial<Record<Act, string>> = {
-  lamp: "ceiling light",
-  uv: "blacklight",
-  globe: "globe",
-  tape: "tape player",
-  curtain: "curtains",
-  tv: "television",
-};
-
 // The tape: a music box over one warm chord at a time. Side B of something.
 const CH = [
   [41, 53, 57, 60, 64],
@@ -80,71 +69,65 @@ const score: Score = (step, time) => {
 
 export default function GlowStars() {
   const muted = useShell((st) => st.muted);
-  const { toCanvasSpace, scale } = useCanvas();
-  const host = useRef<HTMLDivElement>(null);
-  const room = useRef<Room | null>(null);
-  const [ready, setReady] = useState(false);
-  const [lights, setLights] = useState<Lights>({ lamp: false, uv: true, globe: true });
+  const { toCanvasSpace } = useCanvas();
+  const sky = useRef<HTMLCanvasElement>(null);
+  const set = useRef<HTMLDivElement>(null);
+  const [light, setLight] = useState(false);
   const [ch, setCh] = useState(0);
-  const [tape, setTape] = useState(true);
   const [stars, setStars] = useState<Stuck[]>([]);
-  const [tip, setTip] = useState<{ x: number; y: number; act: Act } | null>(null);
-  const drag = useRef<{ x: number; y: number; far: number } | null>(null);
-  const quiet = useRef(muted);
-  quiet.current = muted;
+  const channel = useRef(0);
+  channel.current = ch;
+  const mobile = useMemo(() => cutouts(A, "gs_mobile")[0]?.src ?? "", []);
 
-  useMusic(score, 66, tape, 4);
+  useMusic(score, 66, true, 4);
 
   useEffect(() => {
-    const el = host.current;
+    setLight(sbGet(A, "light", false));
+    setCh(sbGet(A, "channel", 0));
+    setStars(sbGet<Stuck[] | null>(A, "stars", null) ?? firstNight());
+  }, []);
+
+  // the stars soak up the light, and come up slowly when it goes off
+  const dark = useRef(1);
+  useEffect(() => {
+    const c = sky.current?.getContext("2d");
+    if (!c) return;
+    let raf = 0;
+    const to = light ? 0 : 1;
+    const step = () => {
+      dark.current += (to - dark.current) * (light ? 0.3 : 0.05);
+      if (Math.abs(to - dark.current) < 0.01) dark.current = to;
+      drawStars(c, stars, dark.current);
+      if (dark.current !== to) raf = requestAnimationFrame(step);
+    };
+    step();
+    return () => cancelAnimationFrame(raf);
+  }, [stars, light]);
+
+  useEffect(() => {
+    const el = set.current;
     if (!el) return;
-    const l = sbGet<Lights>(A, "lights", { lamp: false, uv: true, globe: true });
-    const c = sbGet(A, "channel", 0);
-    const up = sbGet<Stuck[] | null>(A, "stars", null) ?? firstNight();
-    setLights(l);
-    setCh(c);
-    setTape(sbGet(A, "tape", true));
-    setStars(up);
-    let gone = false;
-    let made: Room | null = null;
-    void import("./Room").then(({ Room: Built }) => {
-      if (gone) return;
-      const sp = (n: number) => src("space", "sp_obj", n);
-      made = new Built(el, {
-        tex: (n) => src(A, "gs_tex", n),
-        nrm: (n) => src(A, "gs_nrm", n),
-        posters: [sp(13), sp(3), sp(5), sp(11)],
-        outside: src("last-day", "ld_walk", 2),
-        earth: src("silicon-dreams", "sd_earth", 1),
-        cosmos: [sp(1), sp(4), sp(8), sp(12), sp(2)],
-      });
-      Object.assign(made.lights, l);
-      made.channel = c;
-      made.setStars(up);
-      made.onVisit = () => {
-        // slippers on the landing: four steps, a pause, four more
-        [1.3, 1.9, 2.5, 3.1, 6.4, 7.0, 7.6].forEach((d) => tone({ freq: 72, toFreq: 44, duration: 0.14, gain: 0.05, delay: d }));
-      };
-      room.current = made;
-      setReady(true);
-    });
+    const tube = new Tube([1, 4, 8, 12, 2].map((n) => src("space", "sp_obj", n)));
+    el.appendChild(tube.el);
+    let raf = 0;
+    const t0 = performance.now();
+    const step = () => {
+      tube.paint(channel.current, Math.max(0, (performance.now() - t0) / 1000));
+      raf = requestAnimationFrame(step);
+    };
+    step();
     return () => {
-      gone = true;
-      made?.dispose();
-      room.current = null;
+      cancelAnimationFrame(raf);
+      tube.el.remove();
     };
   }, []);
 
-  useEffect(() => {
-    room.current?.resize(scale * Math.min(window.devicePixelRatio, 1.5));
-  }, [scale, ready]);
-
-  // crickets, the street, and the whine of a tube that is on
+  // the street, a long way off, and crickets
   useEffect(() => {
     if (muted) return;
     const night = noiseLoop({ gain: 0.01, lowpass: 380, highpass: 60, attack: 4 });
     const id = window.setInterval(() => {
-      if (Math.random() < 0.6) for (let i = 0; i < 3; i++) playNote({ freq: 4300, dur: 0.018, type: "sine", gain: 0.006, attack: 0.006, release: 0.03, pan: -0.6 }, undefined);
+      if (Math.random() < 0.6) playNote({ freq: 4300, dur: 0.018, type: "sine", gain: 0.006, attack: 0.006, release: 0.03, pan: -0.6 });
     }, 900);
     return () => {
       night();
@@ -152,112 +135,55 @@ export default function GlowStars() {
     };
   }, [muted]);
 
-  useEffect(() => {
-    if (muted || ch !== PROGRAMMES.length - 1) return;
-    return noiseLoop({ gain: 0.012, lowpass: 6000, highpass: 900, attack: 0.2 });
-  }, [muted, ch]);
-
   const keep = (next: Stuck[]) => {
     setStars(next);
-    room.current?.setStars(next);
     sbSet(A, "stars", next);
   };
 
-  const flip = (k: keyof Lights) => {
-    const next = { ...lights, [k]: !lights[k] };
-    setLights(next);
-    if (room.current) Object.assign(room.current.lights, next);
-    sbSet(A, "lights", next);
-    tone({ freq: next[k] ? 1900 : 1300, toFreq: 500, duration: 0.03, type: "square", gain: 0.05 });
-    if (k === "uv" && next.uv) tone({ freq: 118, duration: 0.7, type: "sawtooth", gain: 0.012 });
+  const flip = () => {
+    unlock();
+    setLight(!light);
+    sbSet(A, "light", !light);
+    tone({ freq: light ? 1300 : 1900, toFreq: 500, duration: 0.03, type: "square", gain: 0.05 });
   };
 
-  const tune = (next: number) => {
+  const tune = () => {
+    unlock();
+    const next = ch + 1 >= PROGRAMMES.length ? -1 : ch + 1;
     setCh(next);
-    if (room.current) room.current.channel = next;
     sbSet(A, "channel", next);
     playNoise({ dur: 0.16, gain: 0.03, highpass: 900, lowpass: 6000 });
-    tone({ freq: 2100, toFreq: 700, duration: 0.03, type: "square", gain: 0.03 });
   };
 
-  const press = (h: Hit | null) => {
-    if (!h) return;
-    if (h.act === "lamp" || h.act === "uv" || h.act === "globe") flip(h.act);
-    else if (h.act === "tv") tune(ch + 1 >= PROGRAMMES.length ? -1 : ch + 1);
-    else if (h.act === "tape") {
-      tick();
-      setTape(!tape);
-      sbSet(A, "tape", !tape);
-    } else if (h.act === "curtain") {
-      if (room.current) room.current.curtainOpen = !room.current.curtainOpen;
-      playNoise({ dur: 0.4, gain: 0.03, highpass: 1500, lowpass: 7000 });
-    } else if (h.act === "duck") {
-      room.current?.squeak();
-      tone({ freq: 900, toFreq: 1700, duration: 0.09, type: "triangle", gain: 0.1 });
-      tone({ freq: 1500, toFreq: 800, duration: 0.14, type: "triangle", gain: 0.07, delay: 0.11 });
-    } else if (h.act === "star" && h.star !== undefined) {
-      keep(stars.filter((_, i) => i !== h.star));
+  const stick = (e: PointerEvent) => {
+    unlock();
+    if ((e.target as HTMLElement).closest("button")) return;
+    const p = toCanvasSpace(e.clientX, e.clientY);
+    const i = starAt(stars, p.x, p.y);
+    if (i >= 0) {
+      keep(stars.filter((_, k) => k !== i));
       tone({ freq: 500, toFreq: 1100, duration: 0.07, type: "triangle", gain: 0.06 });
-    } else if (h.act === "wall" && h.at && stars.length < 400) {
-      const shape = [0, 1, 0, 1, 2, 0, 1, 3][stars.length % 8];
-      keep([...stars, { ...h.at, shape, size: [0.085, 0.055, 0.14, 0.13][shape], turn: Math.random() * 6.28 }]);
-      tone({ freq: 240, toFreq: 160, duration: 0.05, type: "sine", gain: 0.12 });
-      tone({ freq: 1568 + (stars.length % 5) * 180, duration: 0.5, type: "sine", gain: 0.035, delay: 0.04 });
+      return;
     }
+    const on = paintAt(p.x, p.y);
+    if (!on || stars.length >= 400) return;
+    const shape = [0, 1, 0, 1, 2, 0, 1, 3][stars.length % 8];
+    keep([...stars, { ...on, shape, size: [0.085, 0.055, 0.14, 0.13][shape], turn: Math.random() * 6.28 }]);
+    tone({ freq: 240, toFreq: 160, duration: 0.05, type: "sine", gain: 0.12 });
+    tone({ freq: 1568 + (stars.length % 5) * 180, duration: 0.5, type: "sine", gain: 0.035, delay: 0.04 });
   };
-
-  const at = (e: PointerEvent) => toCanvasSpace(e.clientX, e.clientY);
 
   return (
-    <div
-      className={s.root}
-      data-hot={tip ? tip.act : undefined}
-      onPointerDown={(e) => {
-        unlock();
-        e.currentTarget.setPointerCapture(e.pointerId);
-        drag.current = { ...at(e), far: 0 };
-      }}
-      onPointerMove={(e) => {
-        const p = at(e);
-        const d = drag.current;
-        if (d) {
-          d.far += Math.abs(p.x - d.x) + Math.abs(p.y - d.y);
-          if (d.far > 6) {
-            room.current?.look(-(p.x - d.x), p.y - d.y);
-            setTip(null);
-          }
-          d.x = p.x;
-          d.y = p.y;
-          return;
-        }
-        const h = room.current?.pick(p.x, p.y);
-        setTip(h ? { ...p, act: h.act } : null);
-      }}
-      onPointerUp={(e) => {
-        const d = drag.current;
-        drag.current = null;
-        if (d && d.far <= 6) {
-          const p = at(e);
-          press(room.current?.pick(p.x, p.y) ?? null);
-        }
-      }}
-      onPointerCancel={() => {
-        drag.current = null;
-      }}
-      onPointerLeave={() => setTip(null)}
-    >
-      <div ref={host} className={s.room} data-ready={ready || undefined} role="img" aria-label="A child's bedroom at night: glow-in-the-dark stars on the ceiling, a blacklight, a patterned carpet and a television left on" />
+    <div className={s.root} data-light={light || undefined} onPointerDown={stick}>
+      <img className={s.room} src={src(A, "gs_room", 1)} alt="A child's bedroom at night, lit by a blacklight, with glow-in-the-dark stars on the ceiling" draggable={false} />
+      <img className={`${s.room} ${s.lit}`} src={src(A, "gs_room", 2)} alt="" draggable={false} />
+      <canvas ref={sky} className={s.stars} width={1600} height={900} />
+      <img className={s.mobile} src={mobile} alt="" draggable={false} />
+      <div ref={set} className={s.screen} />
+      <button type="button" className={s.lamp} onClick={flip} aria-label={`Ceiling light ${light ? "off" : "on"}`} />
+      <button type="button" className={s.switch} onClick={flip} aria-label={`Light switch ${light ? "off" : "on"}`} />
+      <button type="button" className={s.set} onClick={tune} aria-label="Change the channel" />
       <h1 className={s.name}>Glow-Star Bedroom</h1>
-      {tip && TIPS[tip.act] && (
-        <span className={s.tip} style={{ left: Math.min(1420, tip.x + 18), top: tip.y + 20 }}>
-          {TIPS[tip.act]}
-        </span>
-      )}
-      <div className={s.keys}>
-        <button type="button" onClick={() => flip("lamp")}>ceiling light {lights.lamp ? "off" : "on"}</button>
-        <button type="button" onClick={() => flip("uv")}>blacklight {lights.uv ? "off" : "on"}</button>
-        <button type="button" onClick={() => tune(ch + 1 >= PROGRAMMES.length ? -1 : ch + 1)}>next channel</button>
-      </div>
     </div>
   );
 }

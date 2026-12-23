@@ -34,10 +34,12 @@ const MAX_W = 1600;
  */
 const ZOOMED = new Map([
   ["silicon-dreams/sd_ws", 3600],
-  // skies wrapped right round a 3D scene: only a sixth of the width is on screen at once
-  ["island-resort/is_sky", 4096],
-  ["last-day/ld_sky", 4096],
-  ["dream-sky/sky_sea", 2560],
+  // whole-page pictures, kept sharp on a big screen
+  ["island-resort/is_view", 2400],
+  ["glow-stars/gs_room", 2400],
+  ["last-day/ld_room", 2400],
+  ["dreamcore/dc_mart", 1920],
+  ["dreamcore/dc_house", 1920],
 ]);
 const THUMB_W = 480;
 const QUALITY = 82;
