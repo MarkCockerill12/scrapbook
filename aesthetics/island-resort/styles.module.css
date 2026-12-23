@@ -1,0 +1,153 @@
+/* Island Resort — white, round and sunny, like the menus that used to sit on top of places like this. */
+
+@font-face { font-family: "Nunito"; src: url("/fonts/island-resort/nunito-900.woff2") format("woff2"); font-weight: 900; font-display: block; }
+
+.root {
+  --sea: #1583cc;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#4f9fe6, #cfe9fa 60%, #1c78bf);
+  color: #fff;
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  font-weight: 900;
+  user-select: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.root[data-evening] {
+  --sea: #7a4b8c;
+}
+
+.root[data-holding] {
+  cursor: grabbing;
+}
+
+:where(.root) *,
+:where(.root) *::before,
+:where(.root) *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.world[data-ready] {
+  opacity: 1;
+}
+
+.name {
+  position: absolute;
+  left: 48px;
+  bottom: 38px;
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  paint-order: stroke;
+  -webkit-text-stroke: 9px var(--sea);
+  filter: drop-shadow(0 4px 0 rgba(8, 48, 90, 0.35));
+  pointer-events: none;
+}
+
+.how {
+  position: absolute;
+  left: 50%;
+  bottom: 150px;
+  padding: 8px 26px 10px;
+  font-size: 26px;
+  color: #1b5f92;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 40px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* the name of wherever you've just flown over */
+.sign {
+  position: absolute;
+  left: 50%;
+  top: 44px;
+  padding: 12px 44px 15px;
+  min-width: 320px;
+  text-align: center;
+  font-size: 38px;
+  line-height: 1.1;
+  color: var(--sea);
+  background: linear-gradient(#fff 55%, #e4f3fc);
+  border: 4px solid #fff;
+  border-radius: 46px;
+  box-shadow: 0 0 0 4px var(--sea), 0 10px 22px rgba(8, 48, 90, 0.32);
+  opacity: 0;
+  transform: translate(-50%, -34px) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  pointer-events: none;
+}
+
+.sign[data-on] {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.tally {
+  position: absolute;
+  left: 48px;
+  top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 44px;
+  line-height: 1;
+  paint-order: stroke;
+  -webkit-text-stroke: 7px var(--sea);
+  pointer-events: none;
+}
+
+.tally small {
+  font-size: 26px;
+  margin: 12px 0 0 -2px;
+}
+
+.hour {
+  position: absolute;
+  right: 48px;
+  top: 40px;
+  width: 74px;
+  height: 74px;
+  background: linear-gradient(#fff 55%, #e4f3fc);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--sea), 0 8px 16px rgba(8, 48, 90, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.hour:hover {
+  transform: scale(1.07);
+}
+
+.hour:focus-visible {
+  outline: 4px solid #ffc928;
+  outline-offset: 6px;
+}
+
+/* the sun, going to sea when it's pressed */
+.hour i {
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 36%, #ffe27a, #ffb01f 70%);
+}
+
+.root[data-evening] .hour i {
+  background: linear-gradient(#ff9a52 58%, #7a4b8c 58%, #7a4b8c 66%, #ff9a52 66%, #ff9a52 72%, #7a4b8c 72%);
+}

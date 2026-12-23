@@ -262,9 +262,9 @@ export function WorldMap() {
         <div
           className="pointer-events-none absolute"
           style={{
-            left: GRID.startX + (GRID.cols - 1) * GRID.colW - 30,
+            left: GRID.startX + (GRID.cols - 1) * GRID.colW + 6,
             top: GRID.startY + 3 * GRID.rowH + 6,
-            width: 190,
+            width: 156,
           }}
         >
           {hovered ? (

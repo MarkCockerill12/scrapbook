@@ -32,7 +32,13 @@ const MAX_W = 1600;
  * Slots the camera pushes INTO, so they are shown well past 1:1 — capped at 1600 they
  * smear long before the move ends. Keyed by `<aesthetic>/<slot>`.
  */
-const ZOOMED = new Map([["silicon-dreams/sd_ws", 3600]]);
+const ZOOMED = new Map([
+  ["silicon-dreams/sd_ws", 3600],
+  // skies wrapped right round a 3D scene: only a sixth of the width is on screen at once
+  ["island-resort/is_sky", 4096],
+  ["last-day/ld_sky", 4096],
+  ["dream-sky/sky_sea", 2560],
+]);
 const THUMB_W = 480;
 const QUALITY = 82;
 

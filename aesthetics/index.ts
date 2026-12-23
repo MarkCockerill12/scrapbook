@@ -41,6 +41,10 @@ const PAGES: Record<string, ComponentType> = {
   space: dynamic(() => import("./space")),
   academia: dynamic(() => import("./academia")),
   "silicon-dreams": dynamic(() => import("./silicon-dreams")),
+  "dream-sky": dynamic(() => import("./dream-sky")),
+  "island-resort": dynamic(() => import("./island-resort")),
+  "last-day": dynamic(() => import("./last-day")),
+  "glow-stars": dynamic(() => import("./glow-stars")),
 };
 
 export function getAestheticComponent(slug: string): ComponentType | null {

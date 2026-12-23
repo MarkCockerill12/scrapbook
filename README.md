@@ -1,6 +1,6 @@
 # ScrapBook
 
-A collage of aesthetics: 26 single-screen "channels", each its own world, on one dial.
+A collage of aesthetics: 31 single-screen "channels", each its own world, on one dial.
 Next.js 16, React 19, Bun.
 
 ## Run it
