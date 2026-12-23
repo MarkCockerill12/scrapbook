@@ -38,8 +38,14 @@ const ZOOMED = new Map([
   ["island-resort/is_view", 2400],
   ["glow-stars/gs_room", 2400],
   ["last-day/ld_room", 2400],
-  ["dreamcore/dc_mart", 1920],
-  ["dreamcore/dc_house", 1920],
+  ["dreamcore/dm_stop_sky", 1920],
+  ["dreamcore/dm_stop_back", 1920],
+  ["dreamcore/dm_stop_front", 1920],
+  ["dreamcore/dm_stop_land", 1920],
+  ["dreamcore/dm_home_sky", 1920],
+  ["dreamcore/dm_home_back", 1920],
+  ["dreamcore/dm_home_front", 1920],
+  ["dreamcore/dm_home_land", 1920],
 ]);
 const THUMB_W = 480;
 const QUALITY = 82;

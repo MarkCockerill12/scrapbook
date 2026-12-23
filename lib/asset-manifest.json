@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:44:45.868Z",
+  "generatedAt": "2026-12-23T23:20:58.623Z",
   "aesthetics": {
     "arcade": {
       "arcade_button": [
@@ -32468,71 +32468,173 @@
       ]
     },
     "dreamcore": {
-      "dc_house": [
+      "dm_home": [
         {
-          "slot": "dc_house",
+          "slot": "dm_home",
           "index": 1,
-          "hash": "d59970d70e",
-          "hasAlpha": true,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/dreamcore/dc_house_01.webp",
-          "thumb": "/dev-assets/dreamcore/dc_house_01.thumb.webp",
-          "width": 1920,
-          "height": 1080,
-          "bytes": 141792,
-          "dominant": "#c89898",
-          "alphaBox": null
-        }
-      ],
-      "dc_house_mask": [
-        {
-          "slot": "dc_house_mask",
-          "index": 1,
-          "hash": "310ce0ddfe",
+          "hash": "5179d2a119",
           "hasAlpha": false,
           "animated": false,
           "frames": 1,
-          "src": "/dev-assets/dreamcore/dc_house_mask_01.webp",
-          "thumb": "/dev-assets/dreamcore/dc_house_mask_01.thumb.webp",
+          "src": "/dev-assets/dreamcore/dm_home_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_home_01.thumb.webp",
           "width": 1600,
           "height": 900,
-          "bytes": 3792,
-          "dominant": "#f8f8f8",
+          "bytes": 174344,
+          "dominant": "#f8a8b8",
           "alphaBox": null
         }
       ],
-      "dc_mart": [
+      "dm_home_back": [
         {
-          "slot": "dc_mart",
+          "slot": "dm_home_back",
           "index": 1,
-          "hash": "6c1b1754ff",
+          "hash": "48aa75b82e",
           "hasAlpha": true,
           "animated": false,
           "frames": 1,
-          "src": "/dev-assets/dreamcore/dc_mart_01.webp",
-          "thumb": "/dev-assets/dreamcore/dc_mart_01.thumb.webp",
+          "src": "/dev-assets/dreamcore/dm_home_back_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_home_back_01.thumb.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 231582,
-          "dominant": "#d8a898",
-          "alphaBox": null
-        }
-      ],
-      "dc_mart_mask": [
-        {
-          "slot": "dc_mart_mask",
-          "index": 1,
-          "hash": "3ee50ccb0a",
-          "hasAlpha": false,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/dreamcore/dc_mart_mask_01.webp",
-          "thumb": "/dev-assets/dreamcore/dc_mart_mask_01.thumb.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 6966,
+          "bytes": 240956,
           "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
+      "dm_home_front": [
+        {
+          "slot": "dm_home_front",
+          "index": 1,
+          "hash": "40aecdd84a",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_home_front_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_home_front_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 157256,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
+      "dm_home_land": [
+        {
+          "slot": "dm_home_land",
+          "index": 1,
+          "hash": "e1b386b3d5",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_home_land_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_home_land_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 197668,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
+      "dm_home_sky": [
+        {
+          "slot": "dm_home_sky",
+          "index": 1,
+          "hash": "a75a3ef1c9",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_home_sky_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_home_sky_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 20912,
+          "dominant": "#c888c8",
+          "alphaBox": null
+        }
+      ],
+      "dm_stop": [
+        {
+          "slot": "dm_stop",
+          "index": 1,
+          "hash": "b82be048ab",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_stop_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_stop_01.thumb.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 236700,
+          "dominant": "#5878d8",
+          "alphaBox": null
+        }
+      ],
+      "dm_stop_back": [
+        {
+          "slot": "dm_stop_back",
+          "index": 1,
+          "hash": "0c49a712be",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_stop_back_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_stop_back_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 89344,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
+      "dm_stop_front": [
+        {
+          "slot": "dm_stop_front",
+          "index": 1,
+          "hash": "9f54de0fb9",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_stop_front_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_stop_front_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 65444,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
+      "dm_stop_land": [
+        {
+          "slot": "dm_stop_land",
+          "index": 1,
+          "hash": "75c40a1d52",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_stop_land_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_stop_land_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 310266,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
+      "dm_stop_sky": [
+        {
+          "slot": "dm_stop_sky",
+          "index": 1,
+          "hash": "1e20458349",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/dreamcore/dm_stop_sky_01.webp",
+          "thumb": "/dev-assets/dreamcore/dm_stop_sky_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 21558,
+          "dominant": "#f8b8a8",
           "alphaBox": null
         }
       ]

@@ -70,19 +70,20 @@ canvas.place[data-ready] {
 
 /* up the path and in through the shop */
 .path {
-  left: 350px;
-  top: 385px;
-  width: 840px;
-  height: 460px;
-  clip-path: polygon(0 0, 100% 0, 100% 58%, 66% 60%, 74% 100%, 44% 100%, 48% 60%, 0 58%);
+  left: 560px;
+  top: 400px;
+  width: 750px;
+  height: 500px;
+  clip-path: polygon(27% 2%, 100% 2%, 100% 58%, 62% 60%, 98% 100%, 62% 100%, 34% 62%, 0 60%, 0 14%, 27% 14%);
 }
 
+/* the road, and the house at the end of it */
 .road {
-  left: 660px;
-  top: 420px;
-  width: 600px;
-  height: 480px;
-  clip-path: polygon(0 0, 48% 0, 48% 42%, 70% 60%, 100% 100%, 16% 100%, 30% 60%, 0 42%);
+  left: 640px;
+  top: 190px;
+  width: 560px;
+  height: 710px;
+  clip-path: polygon(2% 2%, 64% 2%, 66% 58%, 100% 66%, 100% 100%, 56% 100%, 76% 76%, 0 62%, 2% 38%);
 }
 
 .path:focus-visible,

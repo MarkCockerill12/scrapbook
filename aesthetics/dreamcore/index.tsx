@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useCanvas } from "@/components/CanvasStage";
-import { src } from "@/lib/assets";
+import { slot, src } from "@/lib/assets";
 import { audioBus, noiseLoop, unlock } from "@/lib/audio";
 import { playNote, useMusic, type Score } from "@/lib/music";
 import { useShell } from "@/lib/store";
@@ -12,12 +12,13 @@ import s from "./styles.module.css";
 /**
  * Channel — Dreamcore.
  *
- * The soft kind: a shop with its lights on in a field of lupins, and a house at the end of a
+ * The soft kind: an all-night fuel stop in a field of lupins, and a farmhouse at the end of a
  * road above the clouds, both at the same pink hour. Follow the path to get from one to the
  * other. Press the sky for a falling star.
  */
 
 const A = "dreamcore";
+const SHEETS = ["dm_stop_sky", "dm_stop_back", "dm_stop_front", "dm_stop_land", "dm_home_sky", "dm_home_back", "dm_home_front", "dm_home_land"];
 const WORDS = ["you used to come here on the way home", "they left a light on for you"];
 
 // Slow major sevenths on something like a music box heard through a wall
@@ -56,7 +57,7 @@ export default function Dreamcore() {
 
   useEffect(() => {
     if (!canvas.current) return;
-    const made = new Dream(canvas.current, [src(A, "dc_mart", 1), src(A, "dc_mart_mask", 1), src(A, "dc_house", 1), src(A, "dc_house_mask", 1)], () => setReady(true));
+    const made = new Dream(canvas.current, SHEETS.map((n) => src(A, n, 1)), () => setReady(true));
     dream.current = made;
     return () => {
       made.dispose();
@@ -81,7 +82,7 @@ export default function Dreamcore() {
     unlock();
     if ((e.target as HTMLElement).closest("button")) return;
     const p = toCanvasSpace(e.clientX, e.clientY);
-    if (p.y > 430) return;
+    if (p.y > 340) return;
     dream.current?.wish(p.x / 1600, p.y / 900);
     chord([91, 88, 86, 83, 79], 0.06, 0.02);
   };
@@ -95,7 +96,7 @@ export default function Dreamcore() {
         if (dream.current) dream.current.pointer = [p.x / 1600, p.y / 900];
       }}
     >
-      <img className={s.place} src={src(A, at ? "dc_house" : "dc_mart", 1)} alt={at ? "A small house with its windows lit, at the end of a road above a sea of pink clouds" : "A little supermarket with its lights on, alone in a field of purple flowers under a pink sky"} draggable={false} />
+      <img className={s.place} src={slot(A, at ? "dm_home" : "dm_stop")[0]?.thumb} alt={at ? "A farmhouse with every window lit, at the end of a winding road above a sea of pink clouds" : "An all-night fuel stop glowing in a field of purple flowers, under a huge pink and gold cloud and a rainbow"} draggable={false} />
       <canvas ref={canvas} className={s.place} data-ready={ready || undefined} width={1600} height={900} />
       {Array.from({ length: 16 }, (_, i) => (
         <i key={i} className={s.petal} style={{ top: 120 + ((i * 137) % 620), animationDuration: `${19 + ((i * 5) % 13)}s`, animationDelay: `${-i * 3.1}s`, "--s": 0.5 + ((i * 3) % 7) / 7, "--fall": `${120 + ((i * 53) % 190)}px` } as CSSProperties} />
