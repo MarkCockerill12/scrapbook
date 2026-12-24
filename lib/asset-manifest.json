@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T05:13:52.804Z",
+  "generatedAt": "2026-12-24T11:17:30.889Z",
   "aesthetics": {
     "arcade": {
       "arcade_button": [
@@ -32459,7 +32459,7 @@
         {
           "slot": "ld_day",
           "index": 1,
-          "hash": "350a70f05c",
+          "hash": "076f5220b0",
           "hasAlpha": false,
           "animated": false,
           "frames": 1,
@@ -32467,7 +32467,7 @@
           "thumb": "/dev-assets/last-day/ld_day_01.thumb.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 75990,
+          "bytes": 67732,
           "dominant": "#483828",
           "alphaBox": null
         },
@@ -32506,7 +32506,7 @@
         {
           "slot": "ld_room",
           "index": 1,
-          "hash": "9095f9673f",
+          "hash": "b25b3c89df",
           "hasAlpha": false,
           "animated": false,
           "frames": 1,
@@ -32514,7 +32514,7 @@
           "thumb": "/dev-assets/last-day/ld_room_01.thumb.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 121124,
+          "bytes": 112606,
           "dominant": "#785838",
           "alphaBox": null
         },
@@ -32538,7 +32538,7 @@
         {
           "slot": "ld_sun",
           "index": 1,
-          "hash": "d847fe6e00",
+          "hash": "698b0e2494",
           "hasAlpha": false,
           "animated": false,
           "frames": 1,
@@ -32546,7 +32546,7 @@
           "thumb": "/dev-assets/last-day/ld_sun_01.thumb.webp",
           "width": 1920,
           "height": 1080,
-          "bytes": 52228,
+          "bytes": 52608,
           "dominant": "#281808",
           "alphaBox": null
         },

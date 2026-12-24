@@ -145,8 +145,8 @@
 
 .tray {
   position: absolute;
-  left: 676px;
-  top: 461px;
+  left: 679px;
+  top: 481px;
   scale: 0.75;
   transform-origin: 0 0;
   display: flex;
@@ -177,7 +177,7 @@
 .clock {
   position: absolute;
   left: 812px !important;
-  top: 246.5px;
+  top: 235.6px;
   width: 68px;
   height: 68px;
   scale: 0.71;

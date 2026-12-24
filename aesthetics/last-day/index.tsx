@@ -23,7 +23,7 @@ const A = "last-day";
 
 /** The board on the page, and the chalk marks on it as flat lists of x,y. */
 const BOARD = { x: 556, y: 330, w: 573, h: 182 };
-const ON = { x: 636, y: 321, w: 429, h: 141 };
+const ON = { x: 577, y: 302, w: 553, h: 178 };
 const CHALK = ["#f7f4e8", "#ffe28a", "#ffb3c4"];
 interface Mark {
   c: number;

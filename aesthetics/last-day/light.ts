@@ -76,6 +76,8 @@ const DART = new Float32Array([0, 0.17, 0, 0.09, -0.12, 0.024, 0.006, -0.12, 0.0
 interface Dart {
   /** where it will settle, and how long it wanders first */
   aim?: [number, number, number, number];
+  /** thrown at something: the line it holds until it gets there, `u` of the way along */
+  shot?: { from: [number, number, number]; to: [number, number, number]; u: number; secs: number };
   p: [number, number, number];
   v: [number, number, number];
   roll: number;
@@ -150,11 +152,13 @@ export class Light extends Plates {
     const v = this.here.view;
     const far = this.away[this.place]?.(x, y) ?? 5;
     const from = toRoom(v, 1080, 1010, 0.62);
-    const to = toRoom(v, x, y, Math.min(far, 9));
-    const d = to.map((k, i) => k - from[i]);
-    const len = Math.hypot(d[0], d[1], d[2]);
-    const pace = 3.0 + Math.min(1.6, len * 0.16);
-    this.send(from, [(d[0] / len) * pace, (d[1] / len) * pace, (d[2] / len) * pace + Math.min(1.3, len * 0.19)]);
+    // stop just short of what's there, so the plane isn't inside it
+    const to = toRoom(v, x, y, Math.max(0.7, Math.min(far, 9) - 0.12));
+    const len = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+    const secs = 0.18 + len / 6;
+    const d = this.send(from, [(to[0] - from[0]) / secs, (to[1] - from[1]) / secs, (to[2] - from[2]) / secs]);
+    d.shot = { from, to, u: 0, secs };
+    d.roll *= 0.25;
   }
 
   /** One from somewhere behind you. */
@@ -173,7 +177,9 @@ export class Light extends Plates {
   private send(p: [number, number, number], v: [number, number, number], aim?: Dart["aim"]) {
     const list = this.darts[this.place];
     if (list.length >= 48) list.shift();
-    list.push({ aim, p, v, roll: (Math.random() - 0.5) * 1.1, seed: Math.random() * 9, down: false, yaw: 0 });
+    const d: Dart = { aim, p: [...p], v, roll: (Math.random() - 0.5) * 1.1, seed: Math.random() * 9, down: false, yaw: 0 };
+    list.push(d);
+    return d;
   }
 
   /** The landed plane under a point, if there is one. Picks it up. */
@@ -196,6 +202,17 @@ export class Light extends Plates {
 
   private fly(d: Dart, dt: number, t: number) {
     const v = d.v;
+    const shot = d.shot;
+    if (shot) {
+      shot.u = Math.min(1, shot.u + dt / shot.secs);
+      for (let i = 0; i < 3; i++) d.p[i] = shot.from[i] + (shot.to[i] - shot.from[i]) * shot.u;
+      d.yaw = Math.atan2(-v[0], v[1]);
+      if (shot.u < 1) return;
+      // it has hit: most of the speed goes, and then it falls like any other
+      d.shot = undefined;
+      [v[0], v[1], v[2]] = [v[0] * -0.08, v[1] * -0.08, 0];
+      return;
+    }
     const [x0, x1, y0, y1] = this.here.room;
     const speed = Math.hypot(v[0], v[1], v[2]);
     // it falls, less while it's quick
