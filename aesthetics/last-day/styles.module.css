@@ -145,6 +145,12 @@
   pointer-events: none !important;
 }
 
+/* chalk takes whatever light the board under it is getting */
+.scrawl,
+.board {
+  mix-blend-mode: color-dodge;
+}
+
 .board {
   position: absolute;
   cursor: crosshair;

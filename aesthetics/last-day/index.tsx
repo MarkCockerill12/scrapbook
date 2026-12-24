@@ -24,12 +24,18 @@ const A = "last-day";
 /** The board on the page, and the chalk marks on it as flat lists of x,y. */
 const BOARD = { x: 556, y: 330, w: 573, h: 182 };
 const ON = { x: 577, y: 302, w: 553, h: 178 };
+/** The sticks in the tray. */
 const CHALK = ["#f7f4e8", "#ffe28a", "#ffb3c4"];
+/**
+ * The same three once they're on the board. The writing is colour-dodged onto the picture, so these
+ * say how much each one brightens the slate under it, and the room's light does the rest.
+ */
+const MARKS = ["#ccc4cf", "#cfc4a1", "#c9a8bd"];
 /** The small writing, live rather than baked into the picture so it stays sharp: words, left, baseline, width, size, colour. */
 const SCRAWL: [string, number, number, number, number, string][] = [
-  ["miss u mrs. bell", 1009.5, 426, 91, 15, "#f0a3ae"],
-  ["summer 4 ever", 982, 449, 77, 13, "#bfe0a8"],
-  ["DAN WOZ ERE", 1033, 463.5, 60, 12.5, "#cfdcec"],
+  ["miss u mrs. bell", 1009.5, 426, 91, 15, "#c9a8bd"],
+  ["summer 4 ever", 982, 449, 77, 13, "#bfc2bf"],
+  ["DAN WOZ ERE", 1033, 463.5, 60, 12.5, "#bfbfd4"],
 ];
 interface Mark {
   c: number;
@@ -69,7 +75,7 @@ const CH = [
 const TUNE = [79, 0, 0, 76, 0, 74, 0, 0, 72, 0, 74, 0, 76, 0, 0, 0, 71, 0, 0, 72, 0, 74, 0, 0, 67, 0, 0, 0, 0, 0, 0, 0];
 
 function chalk(c: CanvasRenderingContext2D, m: Mark, from = 0) {
-  c.fillStyle = CHALK[m.c];
+  c.fillStyle = MARKS[m.c];
   for (let i = Math.max(0, from - 2); i < m.p.length; i += 2) {
     const x0 = m.p[Math.max(0, i - 2)];
     const y0 = m.p[Math.max(1, i - 1)];
