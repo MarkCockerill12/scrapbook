@@ -227,7 +227,7 @@ export default function Wii() {
                       <div className={styles.screenTag}>
                         {s.kind === "disc"
                           ? disc
-                            ? "disc ready — click to boot"
+                            ? "click to start the disc"
                             : s.tagline
                           : s.tagline}
                       </div>

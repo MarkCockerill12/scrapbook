@@ -46,7 +46,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "frutiger-aero",
     name: "Frutiger Aero",
-    tagline: "Water, glass, grass and a city made of sky",
+    tagline: "Water, glass, grass and a city in the sky",
     accent: "#3fb9f0",
     status: "live",
     canvas: FIT,
@@ -68,7 +68,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "cottagecore",
     name: "Cottagecore",
-    tagline: "A cottage, and the afternoon to wander it",
+    tagline: "Spend the afternoon at a cottage",
     accent: "#c98f5e",
     status: "live",
     canvas: FIT,
@@ -79,7 +79,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "silicon-dreams",
     name: "Silicon Dreams",
-    tagline: "HYPERSPHERE 3D Chat — connected at 28,800 bps",
+    tagline: "3D chat rooms on a 28.8k modem",
     accent: "#6f63e6",
     status: "live",
     canvas: FIT,
@@ -90,7 +90,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "xbox-360",
     name: "Xbox 360",
-    tagline: "xX_no_scope_420_Xx's console, late 2011",
+    tagline: "xX_no_scope_420_Xx's Xbox in 2011",
     accent: "#8fd400",
     status: "live",
     canvas: FIT,
@@ -101,7 +101,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "liminal",
     name: "Liminal",
-    tagline: "You are not supposed to be in here",
+    tagline: "You're not supposed to be here",
     accent: "#d9c98a",
     status: "live",
     /*
@@ -117,7 +117,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "neon",
     name: "Neon",
-    tagline: "The battlestation, 2 a.m., lights off",
+    tagline: "A gaming setup at 2am",
     accent: "#ff2fd0",
     status: "live",
     canvas: FIT,
@@ -128,7 +128,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "bbs",
     name: "BBS",
-    tagline: "THE ATTIC BBS — 1 node, 300 baud",
+    tagline: "Dial in to The Attic BBS",
     accent: "#00c8c8",
     status: "live",
     canvas: FIT,
@@ -139,7 +139,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "blockbuster",
     name: "Video Store",
-    tagline: "Friday night, 7:42 PM — be kind, rewind",
+    tagline: "Friday night at the video store",
     accent: "#ffcc00",
     status: "live",
     canvas: FIT,
@@ -150,7 +150,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "glow-stars",
     name: "Glow-Star Bedroom",
-    tagline: "Rain outside, everything on",
+    tagline: "A bedroom on a rainy night",
     accent: "#7dff9a",
     status: "live",
     canvas: FIT,
@@ -161,7 +161,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "game-beach",
     name: "Game Beach",
-    tagline: "Greetings from the Game Beach, 1996–2008",
+    tagline: "Greetings from the Game Beach",
     accent: "#25c4d8",
     status: "live",
     canvas: FIT,
@@ -172,7 +172,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "deep-sea",
     name: "Deep Sea",
-    tagline: "DSV-4 — one seat, one lamp, nine kilometres down",
+    tagline: "Take a sub to the bottom of the ocean",
     accent: "#1de5c2",
     status: "live",
     canvas: FIT,
@@ -183,7 +183,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "space",
     name: "Deep Space",
-    tagline: "Thirteen billion years of light, drifting",
+    tagline: "Float around some galaxies",
     accent: "#9db4ff",
     status: "live",
     canvas: FIT,
@@ -194,7 +194,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "vaporwave",
     name: "Vaporwave",
-    tagline: "PLAZA 95 — a sunset synth studio",
+    tagline: "Make music at sunset",
     accent: "#ff6ad5",
     status: "live",
     canvas: FIT,
@@ -205,7 +205,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "aztec",
     name: "Aztec / Izalith",
-    tagline: "Expedition log — day 47",
+    tagline: "Day 47 of the expedition",
     accent: "#e0912f",
     status: "live",
     canvas: FIT,
@@ -216,7 +216,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "nintendo-3ds",
     name: "Japanese 3DS",
-    tagline: "A borrowed 3DS, and a roll of night photos",
+    tagline: "Night photos on a borrowed 3DS",
     accent: "#e64c8c",
     status: "live",
     canvas: FIT,
@@ -227,7 +227,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "dead-mall",
     name: "Dead Mall",
-    tagline: "Randall Park, 1976–2009 — the directory is still lit",
+    tagline: "Walk around an empty mall",
     accent: "#39b8a4",
     status: "live",
     canvas: FIT,
@@ -249,7 +249,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "matrix",
     name: "Matrix",
-    tagline: "Unauthorised session",
+    tagline: "You shouldn't have access to this",
     accent: "#00ff41",
     status: "live",
     canvas: FIT,
@@ -260,7 +260,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "dreamcore",
     name: "Dreamcore",
-    tagline: "The pink hour, somewhere you nearly remember",
+    tagline: "Pink skies you sort of remember",
     accent: "#ffb8dc",
     status: "live",
     canvas: FIT,
@@ -271,7 +271,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "tiki",
     name: "Tropical Night",
-    tagline: "Two palms, three torches, one drink",
+    tagline: "Palm trees, torches and a drink",
     accent: "#ff7a3d",
     status: "live",
     canvas: FIT,
@@ -282,7 +282,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "ps1",
     name: "PS1 Low-Poly",
-    tagline: "A small town in fog, 320×240",
+    tagline: "A foggy little town",
     accent: "#9aa4c8",
     status: "live",
     canvas: FIT,
@@ -293,7 +293,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "skate-zine",
     name: "City Escape",
-    tagline: "CITY ESCAPE '01 — two minutes, one street, one line",
+    tagline: "Two minutes of skating in 2001",
     accent: "#e8e2d0",
     status: "live",
     canvas: FIT,
@@ -304,7 +304,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "academia",
     name: "Dark Academia",
-    tagline: "The library, after hours — a fire, a window, rain",
+    tagline: "The library at night, with the fire on",
     accent: "#c9a030",
     status: "live",
     canvas: FIT,
@@ -315,7 +315,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "vista",
     name: "Windows",
-    tagline: "The glass desktop, 2007",
+    tagline: "A Windows desktop from 2007",
     accent: "#3fb9f0",
     status: "live",
     canvas: FIT,
@@ -326,7 +326,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "jdm",
     name: "JDM",
-    tagline: "歌舞伎町 — roll call on the purple streets, 01:14",
+    tagline: "Car meet in Kabukicho at 1am",
     accent: "#a855f7",
     status: "live",
     canvas: FIT,
@@ -337,7 +337,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "arcade",
     name: "Arcade",
-    tagline: "TILT! — the row from the door, one machine switched on",
+    tagline: "One machine is still switched on",
     accent: "#ffd400",
     status: "live",
     canvas: FIT,
@@ -348,7 +348,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "last-day",
     name: "Last Day of School",
-    tagline: "Nearly half past three",
+    tagline: "Almost half past three",
     accent: "#ff9e6b",
     status: "live",
     canvas: FIT,
@@ -359,7 +359,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "news",
     name: "Channel 7 News",
-    tagline: "Action News at 6 — with your weather",
+    tagline: "The 6 o'clock news and weather",
     accent: "#d92b2b",
     status: "live",
     canvas: FIT,
@@ -370,7 +370,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "cyber-sigilism",
     name: "Y2K",
-    tagline: "✦ white, silver and see-through blue ✦",
+    tagline: "White, silver and see-through blue",
     accent: "#b8c0cc",
     status: "live",
     canvas: FIT,
