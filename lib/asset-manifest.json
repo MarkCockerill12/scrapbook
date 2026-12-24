@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:17:30.889Z",
+  "generatedAt": "2026-12-24T11:50:38.042Z",
   "aesthetics": {
     "arcade": {
       "arcade_button": [
@@ -32459,16 +32459,16 @@
         {
           "slot": "ld_day",
           "index": 1,
-          "hash": "076f5220b0",
+          "hash": "4d1fe5ec30",
           "hasAlpha": false,
           "animated": false,
           "frames": 1,
           "src": "/dev-assets/last-day/ld_day_01.webp",
           "thumb": "/dev-assets/last-day/ld_day_01.thumb.webp",
-          "width": 1920,
-          "height": 1080,
-          "bytes": 67732,
-          "dominant": "#483828",
+          "width": 2553,
+          "height": 1436,
+          "bytes": 79912,
+          "dominant": "#080808",
           "alphaBox": null
         },
         {
@@ -32506,15 +32506,15 @@
         {
           "slot": "ld_room",
           "index": 1,
-          "hash": "b25b3c89df",
+          "hash": "6de84330a8",
           "hasAlpha": false,
           "animated": false,
           "frames": 1,
           "src": "/dev-assets/last-day/ld_room_01.webp",
           "thumb": "/dev-assets/last-day/ld_room_01.thumb.webp",
-          "width": 1920,
-          "height": 1080,
-          "bytes": 112606,
+          "width": 2553,
+          "height": 1436,
+          "bytes": 173756,
           "dominant": "#785838",
           "alphaBox": null
         },
@@ -32538,15 +32538,15 @@
         {
           "slot": "ld_sun",
           "index": 1,
-          "hash": "698b0e2494",
+          "hash": "5d6fb1ff55",
           "hasAlpha": false,
           "animated": false,
           "frames": 1,
           "src": "/dev-assets/last-day/ld_sun_01.webp",
           "thumb": "/dev-assets/last-day/ld_sun_01.thumb.webp",
-          "width": 1920,
-          "height": 1080,
-          "bytes": 52608,
+          "width": 2553,
+          "height": 1436,
+          "bytes": 80364,
           "dominant": "#281808",
           "alphaBox": null
         },
@@ -32585,7 +32585,7 @@
         {
           "slot": "ld_walk",
           "index": 4,
-          "hash": "a0c55a110a",
+          "hash": "8898e5c756",
           "hasAlpha": false,
           "animated": false,
           "frames": 1,
@@ -32593,7 +32593,7 @@
           "thumb": "/dev-assets/last-day/ld_walk_04.thumb.webp",
           "width": 1600,
           "height": 1200,
-          "bytes": 411576,
+          "bytes": 329430,
           "dominant": "#080808",
           "alphaBox": null
         }
