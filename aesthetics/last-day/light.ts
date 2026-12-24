@@ -104,7 +104,7 @@ export class Light extends Plates {
   private none: WebGLVertexArrayObject;
 
   constructor(host: HTMLElement, urls: { day: string[]; sun: string[]; depth: string[] }) {
-    super(host, 2560, 1440);
+    super(host);
     const gl = this.gl;
     this.progs = { beam: this.program(BEAM), room: this.program(ROOM), paper: this.program(PAPER, PAPER_V), dust: this.program(DUST, DUST_V) };
     const tex = gl.createTexture();

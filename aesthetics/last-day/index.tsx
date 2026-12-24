@@ -25,6 +25,12 @@ const A = "last-day";
 const BOARD = { x: 556, y: 330, w: 573, h: 182 };
 const ON = { x: 577, y: 302, w: 553, h: 178 };
 const CHALK = ["#f7f4e8", "#ffe28a", "#ffb3c4"];
+/** The small writing, live rather than baked into the picture so it stays sharp: words, left, baseline, width, size, colour. */
+const SCRAWL: [string, number, number, number, number, string][] = [
+  ["miss u mrs. bell", 1009.5, 426, 91, 15, "#f0a3ae"],
+  ["summer 4 ever", 982, 449, 77, 13, "#bfe0a8"],
+  ["DAN WOZ ERE", 1033, 463.5, 60, 12.5, "#cfdcec"],
+];
 interface Mark {
   c: number;
   p: number[];
@@ -281,6 +287,13 @@ export default function LastDay() {
       </div>
 
       <section className={s.set} hidden={where !== "class"}>
+        <svg className={s.scrawl} viewBox="0 0 1600 900" role="img" aria-label={SCRAWL.map((l) => l[0]).join(", ")}>
+          {SCRAWL.map(([words, x, y, w, size, fill]) => (
+            <text key={words} x={x} y={y} textLength={w} lengthAdjust="spacingAndGlyphs" fontSize={size} fill={fill} transform={`rotate(-0.5 ${x} ${y})`}>
+              {words}
+            </text>
+          ))}
+        </svg>
         <canvas
           ref={board}
           className={s.board}

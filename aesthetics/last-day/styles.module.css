@@ -137,6 +137,14 @@
   transition: transform 0.9s ease-in;
 }
 
+.scrawl {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 900px;
+  pointer-events: none !important;
+}
+
 .board {
   position: absolute;
   cursor: crosshair;
