@@ -42,7 +42,6 @@ const PAGES: Record<string, ComponentType> = {
   academia: dynamic(() => import("./academia")),
   "silicon-dreams": dynamic(() => import("./silicon-dreams")),
   "dreamcore": dynamic(() => import("./dreamcore")),
-  "island-resort": dynamic(() => import("./island-resort")),
   "last-day": dynamic(() => import("./last-day")),
   "glow-stars": dynamic(() => import("./glow-stars")),
 };

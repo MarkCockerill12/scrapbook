@@ -150,13 +150,13 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
   {
     slug: "glow-stars",
     name: "Glow-Star Bedroom",
-    tagline: "Past your bedtime, 1998",
+    tagline: "Rain outside, everything on",
     accent: "#7dff9a",
     status: "live",
     canvas: FIT,
     letterbox: "#05060f",
     map: { x: 56, y: 64 },
-    tags: ["bedroom", "blacklight", "night", "1998"],
+    tags: ["bedroom", "rain", "night", "cosy"],
   },
   {
     slug: "game-beach",
@@ -234,17 +234,6 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
     letterbox: "#0d1616",
     map: { x: 78, y: 76 },
     tags: ["empty", "teal", "melancholy", "explore"],
-  },
-  {
-    slug: "island-resort",
-    name: "Island Resort",
-    tagline: "Wish you were here, 2009",
-    accent: "#35b6e8",
-    status: "live",
-    canvas: FIT,
-    letterbox: "#1c6fae",
-    map: { x: 62, y: 78 },
-    tags: ["island", "sunny", "2009", "holiday"],
   },
   {
     slug: "wii",
@@ -365,7 +354,7 @@ const ROSTER: Omit<Aesthetic, "channel">[] = [
     canvas: FIT,
     letterbox: "#2a1712",
     map: { x: 78, y: 14 },
-    tags: ["classroom", "golden hour", "suburb", "nostalgia"],
+    tags: ["classroom", "golden hour", "lockers", "nostalgia"],
   },
   {
     slug: "news",

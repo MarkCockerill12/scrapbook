@@ -1,10 +1,14 @@
 # Glow-Star Bedroom
 
-**Fiction:** a kid's room after lights-out, 1998. The view from bed.
+**Fiction:** ten years old, raining outside, everything on. The view from the blankets.
 
-One picture with the light on and one with it off. Three things to do: the light (ceiling lamp
-or wall switch), the ceiling (stick a star, peel a star; saved), the television (`tv.ts`).
+Seven pictures of one room, one for each thing that gives off light, added together live by
+`light.ts`. So the televisions colour the carpet, and the projector projects.
 
-- `stars.ts` knows the lens the picture was taken with, so stars lie flat on the ceiling and a
-  click lands where it looks like it should. New picture: update `EYE`, `PITCH` and the lens.
-- First built as a live 3D room; Mark found it too much of a game (2026-12-23). Keep it a picture.
+- Projector: stars, deep space, under the sea, northern lights, off. Each disc is worked out from
+  the projector's own position, using the depth picture in `public/depth/`.
+- Both televisions change channel (`tv.ts`). Lava lamp, fairy lights, radio and handheld switch.
+- The cat purrs, the bear wobbles, the window has weather. The posters do things.
+- Press bare wall or ceiling to stick up a glow star; press a star to peel it off. Saved.
+- `place.ts` is written by the script that packs the pictures. Don't edit it by hand.
+- Dark and cosy, not a nursery. It is a picture with light in it, not a game.

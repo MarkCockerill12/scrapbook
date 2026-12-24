@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T23:43:36.657Z",
+  "generatedAt": "2026-12-24T05:13:52.804Z",
   "aesthetics": {
     "arcade": {
       "arcade_button": [
@@ -32215,34 +32215,218 @@
       ]
     },
     "glow-stars": {
-      "gs_room": [
+      "gs_lit": [
         {
-          "slot": "gs_room",
+          "slot": "gs_lit",
           "index": 1,
-          "hash": "260d339280",
-          "hasAlpha": true,
+          "hash": "c30f1c157a",
+          "hasAlpha": false,
           "animated": false,
           "frames": 1,
-          "src": "/dev-assets/glow-stars/gs_room_01.webp",
-          "thumb": "/dev-assets/glow-stars/gs_room_01.thumb.webp",
-          "width": 2400,
-          "height": 1350,
-          "bytes": 158324,
+          "src": "/dev-assets/glow-stars/gs_lit_01.webp",
+          "thumb": "/dev-assets/glow-stars/gs_lit_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 40910,
+          "dominant": "#080818",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_lit",
+          "index": 2,
+          "hash": "1c06dc6b0b",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_lit_02.webp",
+          "thumb": "/dev-assets/glow-stars/gs_lit_02.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 92914,
+          "dominant": "#383848",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_lit",
+          "index": 3,
+          "hash": "5e3c204599",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_lit_03.webp",
+          "thumb": "/dev-assets/glow-stars/gs_lit_03.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 105392,
+          "dominant": "#181828",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_lit",
+          "index": 4,
+          "hash": "c850faa065",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_lit_04.webp",
+          "thumb": "/dev-assets/glow-stars/gs_lit_04.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 108648,
+          "dominant": "#181828",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_lit",
+          "index": 5,
+          "hash": "8951e0f980",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_lit_05.webp",
+          "thumb": "/dev-assets/glow-stars/gs_lit_05.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 37594,
           "dominant": "#080808",
           "alphaBox": null
         },
         {
+          "slot": "gs_lit",
+          "index": 6,
+          "hash": "aa1a788ef5",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_lit_06.webp",
+          "thumb": "/dev-assets/glow-stars/gs_lit_06.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 22748,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_lit",
+          "index": 7,
+          "hash": "e0ee263370",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_lit_07.webp",
+          "thumb": "/dev-assets/glow-stars/gs_lit_07.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8390,
+          "dominant": "#080808",
+          "alphaBox": null
+        }
+      ],
+      "gs_room": [
+        {
           "slot": "gs_room",
-          "index": 2,
-          "hash": "7e4765780c",
+          "index": 1,
+          "hash": "ef314f64e8",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_room_01.webp",
+          "thumb": "/dev-assets/glow-stars/gs_room_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 76030,
+          "dominant": "#080818",
+          "alphaBox": null
+        }
+      ],
+      "gs_toys": [
+        {
+          "slot": "gs_toys",
+          "index": 1,
+          "hash": "8458302253",
           "hasAlpha": true,
           "animated": false,
           "frames": 1,
-          "src": "/dev-assets/glow-stars/gs_room_02.webp",
-          "thumb": "/dev-assets/glow-stars/gs_room_02.thumb.webp",
-          "width": 2400,
-          "height": 1350,
-          "bytes": 214348,
+          "src": "/dev-assets/glow-stars/gs_toys_01.webp",
+          "thumb": "/dev-assets/glow-stars/gs_toys_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 23778,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_toys",
+          "index": 2,
+          "hash": "13aa813904",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_toys_02.webp",
+          "thumb": "/dev-assets/glow-stars/gs_toys_02.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 25942,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_toys",
+          "index": 3,
+          "hash": "2cfc5faee2",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_toys_03.webp",
+          "thumb": "/dev-assets/glow-stars/gs_toys_03.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 30832,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_toys",
+          "index": 4,
+          "hash": "27d695d9ed",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_toys_04.webp",
+          "thumb": "/dev-assets/glow-stars/gs_toys_04.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 29980,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_toys",
+          "index": 5,
+          "hash": "53060e94f1",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_toys_05.webp",
+          "thumb": "/dev-assets/glow-stars/gs_toys_05.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 23276,
+          "dominant": "#080808",
+          "alphaBox": null
+        },
+        {
+          "slot": "gs_toys",
+          "index": 6,
+          "hash": "507ea83745",
+          "hasAlpha": true,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/glow-stars/gs_toys_06.webp",
+          "thumb": "/dev-assets/glow-stars/gs_toys_06.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 22666,
           "dominant": "#080808",
           "alphaBox": null
         }
@@ -32271,20 +32455,129 @@
       ]
     },
     "last-day": {
+      "ld_day": [
+        {
+          "slot": "ld_day",
+          "index": 1,
+          "hash": "350a70f05c",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/last-day/ld_day_01.webp",
+          "thumb": "/dev-assets/last-day/ld_day_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 75990,
+          "dominant": "#483828",
+          "alphaBox": null
+        },
+        {
+          "slot": "ld_day",
+          "index": 2,
+          "hash": "622a975670",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/last-day/ld_day_02.webp",
+          "thumb": "/dev-assets/last-day/ld_day_02.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 59860,
+          "dominant": "#483828",
+          "alphaBox": null
+        },
+        {
+          "slot": "ld_day",
+          "index": 3,
+          "hash": "086b5de435",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/last-day/ld_day_03.webp",
+          "thumb": "/dev-assets/last-day/ld_day_03.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 50676,
+          "dominant": "#282818",
+          "alphaBox": null
+        }
+      ],
       "ld_room": [
         {
           "slot": "ld_room",
           "index": 1,
-          "hash": "3cde6264f1",
-          "hasAlpha": true,
+          "hash": "9095f9673f",
+          "hasAlpha": false,
           "animated": false,
           "frames": 1,
           "src": "/dev-assets/last-day/ld_room_01.webp",
           "thumb": "/dev-assets/last-day/ld_room_01.thumb.webp",
-          "width": 2400,
-          "height": 1350,
-          "bytes": 203148,
-          "dominant": "#c88848",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 121124,
+          "dominant": "#785838",
+          "alphaBox": null
+        },
+        {
+          "slot": "ld_room",
+          "index": 2,
+          "hash": "a2bea5ec12",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/last-day/ld_room_02.webp",
+          "thumb": "/dev-assets/last-day/ld_room_02.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 98972,
+          "dominant": "#f8e8a8",
+          "alphaBox": null
+        }
+      ],
+      "ld_sun": [
+        {
+          "slot": "ld_sun",
+          "index": 1,
+          "hash": "d847fe6e00",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/last-day/ld_sun_01.webp",
+          "thumb": "/dev-assets/last-day/ld_sun_01.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 52228,
+          "dominant": "#281808",
+          "alphaBox": null
+        },
+        {
+          "slot": "ld_sun",
+          "index": 2,
+          "hash": "feae3cea38",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/last-day/ld_sun_02.webp",
+          "thumb": "/dev-assets/last-day/ld_sun_02.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 75452,
+          "dominant": "#483818",
+          "alphaBox": null
+        },
+        {
+          "slot": "ld_sun",
+          "index": 3,
+          "hash": "3791247d26",
+          "hasAlpha": false,
+          "animated": false,
+          "frames": 1,
+          "src": "/dev-assets/last-day/ld_sun_03.webp",
+          "thumb": "/dev-assets/last-day/ld_sun_03.thumb.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 60126,
+          "dominant": "#382818",
           "alphaBox": null
         }
       ],
@@ -32303,167 +32596,6 @@
           "bytes": 411576,
           "dominant": "#080808",
           "alphaBox": null
-        }
-      ]
-    },
-    "island-resort": {
-      "is_mask": [
-        {
-          "slot": "is_mask",
-          "index": 1,
-          "hash": "7569458b64",
-          "hasAlpha": true,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/island-resort/is_mask_01.webp",
-          "thumb": "/dev-assets/island-resort/is_mask_01.thumb.webp",
-          "width": 1600,
-          "height": 900,
-          "bytes": 17322,
-          "dominant": "#f8f8f8",
-          "alphaBox": null
-        }
-      ],
-      "is_view": [
-        {
-          "slot": "is_view",
-          "index": 1,
-          "hash": "af69950fd9",
-          "hasAlpha": true,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/island-resort/is_view_01.webp",
-          "thumb": "/dev-assets/island-resort/is_view_01.thumb.webp",
-          "width": 2400,
-          "height": 1350,
-          "bytes": 256484,
-          "dominant": "#c8e8f8",
-          "alphaBox": null
-        },
-        {
-          "slot": "is_view",
-          "index": 2,
-          "hash": "6599ee48fb",
-          "hasAlpha": true,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/island-resort/is_view_02.webp",
-          "thumb": "/dev-assets/island-resort/is_view_02.thumb.webp",
-          "width": 2400,
-          "height": 1350,
-          "bytes": 203766,
-          "dominant": "#f8e8e8",
-          "alphaBox": null
-        }
-      ],
-      "is_balloon": [
-        {
-          "slot": "is_balloon",
-          "index": 1,
-          "hash": "20e553c9aa",
-          "hasAlpha": true,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/island-resort/cutout/is_balloon_01.webp",
-          "thumb": "/dev-assets/island-resort/cutout/is_balloon_01.thumb.webp",
-          "width": 230,
-          "height": 534,
-          "bytes": 3712,
-          "dominant": "#080808",
-          "alphaBox": {
-            "left": 6,
-            "top": 6,
-            "width": 218,
-            "height": 522
-          }
-        }
-      ],
-      "is_blimp": [
-        {
-          "slot": "is_blimp",
-          "index": 1,
-          "hash": "3d31ccfd65",
-          "hasAlpha": true,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/island-resort/cutout/is_blimp_01.webp",
-          "thumb": "/dev-assets/island-resort/cutout/is_blimp_01.thumb.webp",
-          "width": 579,
-          "height": 223,
-          "bytes": 8890,
-          "dominant": "#080808",
-          "alphaBox": {
-            "left": 6,
-            "top": 6,
-            "width": 567,
-            "height": 211
-          }
-        }
-      ],
-      "is_ferry": [
-        {
-          "slot": "is_ferry",
-          "index": 1,
-          "hash": "48a9b03f7d",
-          "hasAlpha": true,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/island-resort/cutout/is_ferry_01.webp",
-          "thumb": "/dev-assets/island-resort/cutout/is_ferry_01.thumb.webp",
-          "width": 534,
-          "height": 246,
-          "bytes": 5098,
-          "dominant": "#080808",
-          "alphaBox": {
-            "left": 6,
-            "top": 6,
-            "width": 522,
-            "height": 233
-          }
-        }
-      ],
-      "is_plane": [
-        {
-          "slot": "is_plane",
-          "index": 1,
-          "hash": "4aceae9e5d",
-          "hasAlpha": true,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/island-resort/cutout/is_plane_01.webp",
-          "thumb": "/dev-assets/island-resort/cutout/is_plane_01.thumb.webp",
-          "width": 836,
-          "height": 407,
-          "bytes": 19226,
-          "dominant": "#080808",
-          "alphaBox": {
-            "left": 6,
-            "top": 6,
-            "width": 824,
-            "height": 395
-          }
-        }
-      ],
-      "is_sail": [
-        {
-          "slot": "is_sail",
-          "index": 1,
-          "hash": "c579389beb",
-          "hasAlpha": true,
-          "animated": false,
-          "frames": 1,
-          "src": "/dev-assets/island-resort/cutout/is_sail_01.webp",
-          "thumb": "/dev-assets/island-resort/cutout/is_sail_01.thumb.webp",
-          "width": 194,
-          "height": 311,
-          "bytes": 2040,
-          "dominant": "#080808",
-          "alphaBox": {
-            "left": 7,
-            "top": 9,
-            "width": 181,
-            "height": 296
-          }
         }
       ]
     },

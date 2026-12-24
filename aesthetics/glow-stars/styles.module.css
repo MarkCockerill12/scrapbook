@@ -1,12 +1,12 @@
-/* Glow-Star Bedroom — blacklight, bowling-alley carpet, five to ten. */
+/* Glow-Star Bedroom — the rain, the projector, and everything left on. */
 
 @font-face { font-family: "Gochi Hand"; src: url("/fonts/glow-stars/gochi-hand-400.woff2") format("woff2"); font-display: block; }
 
 .root {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  background: #05060f;
+  overflow: clip;
+  background: #070618;
   color: #b8ffae;
   font-family: "Gochi Hand", cursive;
   user-select: none;
@@ -36,84 +36,171 @@
   outline: 3px solid #b8ffae;
 }
 
-.room {
+.room,
+.live,
+.stars {
   position: absolute;
   inset: 0;
   width: 1600px;
   height: 900px;
 }
 
-.lit {
+.live {
   opacity: 0;
-  transition: opacity 0.12s ease-out;
+  transition: opacity 0.9s ease;
 }
 
-.root[data-light] .lit {
+.live[data-on] {
   opacity: 1;
 }
 
 .stars {
+  pointer-events: none;
+}
+
+/* a picture lying on the curve of the glass */
+.tube {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 256px;
+  height: 192px;
+  transform-origin: 0 0;
+  border-radius: 18px / 15px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tube canvas {
+  display: block;
+  width: 256px;
+  height: 192px;
+}
+
+.tube::after {
+  content: "";
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.16), transparent 30%), radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.62));
 }
 
-.mobile {
+.pocket {
   position: absolute;
-  left: 477.5px;
-  top: 145.6px;
-  width: 230.6px;
-  transform-origin: 50% 0;
-  animation: sway 9s ease-in-out infinite alternate;
+  left: 0;
+  top: 0;
+  width: 148px;
+  height: 100px;
+  transform-origin: 0 0;
+  display: grid;
+  place-content: center;
+  color: rgba(12, 30, 40, 0.86);
+  font: 700 25px/29px "Courier New", monospace;
+  text-align: center;
+  white-space: pre;
+  box-shadow: inset 0 0 22px rgba(0, 20, 30, 0.4);
   pointer-events: none;
+  transition: background 0.3s ease;
 }
 
-.root[data-light] .mobile {
-  filter: brightness(1.25) saturate(0.8);
+.root > .poster {
+  inset: 0;
 }
 
-@keyframes sway {
-  from { transform: rotate(-1.4deg); }
-  to { transform: rotate(1.4deg); }
-}
-
-.screen {
-  position: absolute;
-  left: 865px;
-  top: 531px;
-  width: 117px;
-  height: 89px;
-  overflow: hidden;
-  border-radius: 9px / 7px;
-  pointer-events: none;
-}
-
-.screen canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.lamp {
-  left: 1106px;
-  top: 156px;
-  width: 130px;
-  height: 116px;
+.root > .round {
   border-radius: 50%;
 }
 
-.switch {
-  left: 1512px;
-  top: 516px;
-  width: 50px;
-  height: 74px;
+.steam {
+  position: absolute;
+  width: 14px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(transparent, rgba(214, 200, 255, 0.4), transparent);
+  filter: blur(6px);
+  animation: steam 5s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.set {
-  left: 838px;
-  top: 508px;
-  width: 172px;
-  height: 166px;
+@keyframes steam {
+  0% { transform: translateY(34px) scaleX(0.6); opacity: 0; }
+  40% { transform: translateY(6px) translateX(5px) skewX(9deg); opacity: 0.8; }
+  100% { transform: translateY(-44px) translateX(-6px) skewX(-12deg) scaleX(1.7); opacity: 0; }
+}
+
+.z {
+  position: absolute;
+  font-size: 30px;
+  font-style: normal;
+  color: #ffd0a8;
+  text-shadow: 0 0 12px rgba(255, 130, 80, 0.8);
+  opacity: 0;
+  animation: rise 2.2s ease-out;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  0% { transform: translateY(24px); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translate(18px, -86px) rotate(9deg); opacity: 0; }
+}
+
+/* off the poster, once round the room, and home */
+.moth {
+  position: absolute;
+  left: 262px;
+  top: 218px;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  offset-path: path("M0 0 C160 -190 420 40 600 -110 S1010 60 780 220 S260 180 0 0");
+  offset-rotate: 0deg;
+  animation: flit 8s ease-in-out;
+  pointer-events: none;
+}
+
+.moth b {
+  position: absolute;
+  top: -15px;
+  width: 25px;
+  height: 31px;
+  border-radius: 80% 20% 60% 40%;
+  background: radial-gradient(circle at 20% 60%, #ffe2b4, #d2648a 55%, #6a44b8);
+  box-shadow: 0 0 18px rgba(255, 150, 170, 0.6);
+  transform-origin: 0 50%;
+  animation: flap 0.17s ease-in-out infinite alternate;
+}
+
+.moth b:first-child {
+  right: 0;
+  border-radius: 20% 80% 40% 60%;
+  transform-origin: 100% 50%;
+}
+
+@keyframes flap {
+  to { transform: scaleX(0.22); }
+}
+
+@keyframes flit {
+  0% { offset-distance: 0%; opacity: 0; }
+  5%, 94% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.odd {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(150, 255, 160, 0.5) 45%, rgba(210, 255, 210, 0.62) 50%, transparent 78%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: odd 2.6s ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes odd {
+  0% { transform: translateX(-80%); opacity: 0; }
+  20%, 34%, 60% { opacity: 1; }
+  28%, 46% { opacity: 0.25; }
+  100% { transform: translateX(80%); opacity: 0; }
 }
 
 .name {

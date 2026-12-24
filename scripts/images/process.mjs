@@ -35,9 +35,12 @@ const MAX_W = 1600;
 const ZOOMED = new Map([
   ["silicon-dreams/sd_ws", 3600],
   // whole-page pictures, kept sharp on a big screen
-  ["island-resort/is_view", 2400],
-  ["glow-stars/gs_room", 2400],
-  ["last-day/ld_room", 2400],
+  ["glow-stars/gs_room", 1920],
+  ["glow-stars/gs_lit", 1920],
+  ["glow-stars/gs_toys", 1920],
+  ["last-day/ld_room", 1920],
+  ["last-day/ld_day", 1920],
+  ["last-day/ld_sun", 1920],
   ["dreamcore/dm_stop_night", 1920],
   ["dreamcore/dm_home_night", 1920],
   ["dreamcore/dm_stop_sky", 1920],
